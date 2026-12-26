@@ -7,14 +7,13 @@
 [![Dependencies: Zero](https://img.shields.io/badge/dependencies-stdlib%20only-brightgreen.svg)]()
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-> **Author:** Venkata Naga Sai Gudlavalleti ([venkata.gudlavalleti@gmail.com](mailto:venkata.gudlavalleti@gmail.com))  
-> **Background:** M.S. Cybersecurity & Information Assurance (Univ. of Central Missouri, GPA 3.9/4.0) · B.Tech. Mechanical Engineering (Springer Nature *ESPR* 2023) · Former UCM Graduate Research Assistant (Occlusion-Aware V2X/SPaT Traffic Signal State Estimation in CARLA/SUMO)
+> **Author:** Venkata Naga Sai Gudlavalleti ([nagasaigudlavalleti06@gmail.com](mailto:nagasaigudlavalleti06@gmail.com))  
 
 ---
 
 ## Factual Scope & Research Motivation
 
-> **Transparency Note:** This repository is an independent, inspired by SAE J2735 V2X Signal Phase and Timing (SPaT) broadcasts (5 Hz). It extends the occlusion-aware V2X/SPaT estimation problem to evaluate **adversarial V2X spoofing attacks**. All signal timings, vehicle kinematics, sensor noise models, and attack traces are generated in Python using zero external datasets.
+> **Note:** This repository is an independent, inspired by SAE J2735 V2X Signal Phase and Timing (SPaT) broadcasts (5 Hz). It extends the occlusion-aware V2X/SPaT estimation problem to evaluate **adversarial V2X spoofing attacks**. All signal timings, vehicle kinematics, sensor noise models, and attack traces are generated in Python using zero external datasets.
 
 Cooperative Autonomous Vehicles (CAVs) use Infrastructure-to-Vehicle (I2V / V2X) **SPaT** broadcasts to maintain awareness of signalized intersections when forward perception is blocked by heavy vehicles or urban geometry (**visual occlusion**). However, trusting external V2X messages unconditionally during visual occlusion creates a high-severity **cyber-physical attack surface**: an adversary who spoofs, delays, or replays SPaT packets while the vehicle's camera is occluded can induce a red-light violation.
 
