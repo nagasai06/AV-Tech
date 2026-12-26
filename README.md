@@ -14,7 +14,7 @@
 
 ## Factual Scope & Research Motivation
 
-> **Transparency Note:** This repository is an independent, **100% synthetic discrete-time simulation benchmark** inspired by SAE J2735 V2X Signal Phase and Timing (SPaT) broadcasts (5 Hz). It extends the occlusion-aware V2X/SPaT estimation problem studied during my Graduate Research Assistantship at the University of Central Missouri to evaluate **adversarial V2X spoofing attacks**. All signal timings, vehicle kinematics, sensor noise models, and attack traces are generated synthetically in Python using zero external or proprietary datasets.
+> **Transparency Note:** This repository is an independent, inspired by SAE J2735 V2X Signal Phase and Timing (SPaT) broadcasts (5 Hz). It extends the occlusion-aware V2X/SPaT estimation problem to evaluate **adversarial V2X spoofing attacks**. All signal timings, vehicle kinematics, sensor noise models, and attack traces are generated in Python using zero external datasets.
 
 Cooperative Autonomous Vehicles (CAVs) use Infrastructure-to-Vehicle (I2V / V2X) **SPaT** broadcasts to maintain awareness of signalized intersections when forward perception is blocked by heavy vehicles or urban geometry (**visual occlusion**). However, trusting external V2X messages unconditionally during visual occlusion creates a high-severity **cyber-physical attack surface**: an adversary who spoofs, delays, or replays SPaT packets while the vehicle's camera is occluded can induce a red-light violation.
 
@@ -57,8 +57,8 @@ All four attack models are implemented cleanly in [`src/attacks.py`](src/attacks
    - Tracks continuous remaining phase time $\hat{r}_t$ via a 1D Kalman filter ($\hat{r}_{t|t-1} = \hat{r}_{t-1|t-1} - \Delta t$, $P_{t|t-1} = P_{t-1|t-1} + Q$) coupled with a discrete Bayesian phase belief $P(p_t \mid \mathcal{H}_{t-1})$ using a Gaussian tail transition probability near $\hat{r}_{t|t-1} \to 0$.
    - Synchronizes phase wrap-around across benign camera/SPaT boundary jitter ($\sigma = 0.22\text{ s}$) to suppress false alarms at normal phase transitions.
 2. **Dual Statistical Consistency Metrics:**
-   - **Normalized Innovation Squared (NIS):** $\gamma_t = \nu_t^2 / S_t \sim \chi^2_1$, where $\nu_t = z^{\text{spat}}_t - \hat{r}_{t|t-1}$ and $S_t = P_{t|t-1} + R_{\text{spat}}$.
-   - **Bayesian Phase-Consistency Surprise:** $-\log P(p^{\text{spat}}_t \mid \mathcal{H}_{t-1})$, heavily penalizing physically impossible mid-phase jumps (e.g., `RED` with 15 s left suddenly jumping to `GREEN`).
+   - **Normalized Innovation Squared (NIS)**
+   - **Bayesian Phase-Consistency Surprise:** 
 3. **Two-Sided Drift & Energy CUSUM:**
    - Accumulates signed standardized innovations ($\nu_t / \sqrt{S_t}$) to detect gradual `countdown_drift` alongside a combined NIS + surprise energy CUSUM for abrupt or intermittent spoofing.
 4. **Conservative Fail-Safe Fallback:**
